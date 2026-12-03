@@ -22,7 +22,7 @@ def get_corner_pairs(tree_map):
 
     return corner_pairs
 
-def is_square(tree_map, top_corner_pair, is_rotated):
+def check_square(tree_map, top_corner_pair):
     # Unpack the corner pair into its left and right components
     top_left, top_right = top_corner_pair
 
@@ -33,34 +33,34 @@ def is_square(tree_map, top_corner_pair, is_rotated):
 
     # if any of the bottom corner coordinates are out of bounds, return false since that is not a valid corner
     if bottom_left[0] < 0 or bottom_left[0] >= len(tree_map):
-        return False
+        return (False, False)
     if bottom_left[1] < 0 or bottom_left[1] >= len(tree_map[0]):
-        return False
+        return (False, False)
     if bottom_right[0] < 0 or bottom_right[0] >= len(tree_map):
-        return False
+        return (False, False)
     if bottom_right[1] < 0 or bottom_right[1] >= len(tree_map[0]):
-        return False
+        return (False, False)
 
     # If bottom corners both have trees, we found a square
     if tree_map[bottom_left[0]][bottom_left[1]] == '#' and tree_map[bottom_right[0]][bottom_right[1]] == '#':
-        # If we're checking for rotated squares, we found a square, if not, we must check if there is a row offset
-        if is_rotated:
-            return True
-        else:
-            if offset[0] == 0:
-                return True
+        is_rotated = False
+        # Check if the square is rotated
+        if offset[0] != 0:
+            is_rotated = True
+        return (True, is_rotated)
 
-    return False
+    return (False, False)
 
 square_count = 0
 square_count_rotated = 0
 corners = get_corner_pairs(tree_map)
 for corner in corners:
+    is_square, is_rotated = check_square(tree_map, corner)
     # Part 1 - Count all the squares
-    if is_square(tree_map, corner, False):
+    if is_square and not is_rotated:
         square_count += 1
     # Part 2 - Count all the squares but account for rotation
-    if is_square(tree_map, corner, True):
+    if is_square:
         square_count_rotated += 1
 
 write_answer('day3.txt', square_count)
