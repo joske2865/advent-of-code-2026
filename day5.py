@@ -53,14 +53,14 @@ new_additions = all_possible_values
 # Iterate until there are no more changes
 while not done:
     iteration += 1
-    new_values = []
+    new_values = set()
 
     # Iterate through list of values added in the previous iteration to find new values after 1 button press
     for value in new_additions:
         for button in button_list:
             new_value = parse_button(value, button)
             if new_value not in all_possible_values:
-                new_values.append(new_value)
+                new_values.add(new_value)
 
     all_possible_values.update(new_values)
 
