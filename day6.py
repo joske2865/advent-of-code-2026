@@ -97,8 +97,7 @@ def get_next_light(light_connections, previous_light, edges, corners):
     # No more edges connections means we found the next corner
     for corner in corners:
         if corner in light_connections[previous_light]:
-            if len(light_connections[corner]) != 0:
-                return (corner, 'corner')
+            return (corner, 'corner')
 
     return (None, None)
 
