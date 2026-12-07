@@ -66,5 +66,3 @@ shovel_location = ','.join([str(coord) for coord in location_coordinates['SHOVEL
 write_answer('day7.txt', shovel_location)
 
 # Part 2 - N/A
-
-
