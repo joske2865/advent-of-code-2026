@@ -11,18 +11,18 @@ password_length = int(password_data[2].split(' ')[2])
 def triangular_number(n):
     return (pow(n, 2) + n)//2
 
-# Find a number whose triangular number value is smaller than the given value (inverse of triangular number rounded down)
-def find_nearest_triangular_number(n):
-    return math.floor((pow(8*n+1,0.5)-1)/2)
+# Find a number whose triangular number value is smaller than the given value (triangular root rounded down)
+def triangular_root(n):
+    return (pow(8*n+1,0.5)-1)/2
 
 # It's complicated to explain this without a visual aid
 def find_character_at_index(seed, index):
     if index < 0:
         return seed[index]
 
-    triangular_number_index = find_nearest_triangular_number(index)
-    start_index = index - triangular_number(triangular_number_index)
-    start_value = triangular_number_index * 2
+    triangular_root_index = math.floor(triangular_root(index))
+    start_index = index - triangular_number(triangular_root_index)
+    start_value = triangular_root_index * 2
     next_index = start_value - start_index
     return find_character_at_index(seed, next_index-len(seed))
 
