@@ -11,7 +11,7 @@ password_length = int(password_data[2].split(' ')[2])
 def triangular_number(n):
     return (pow(n, 2) + n)//2
 
-# Find a number whose triangular number value is smaller than the given value (triangular root rounded down)
+# Calculate triangular root
 def triangular_root(n):
     return (pow(8*n+1,0.5)-1)/2
 
